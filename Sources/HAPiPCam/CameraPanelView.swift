@@ -4,6 +4,7 @@ import SwiftUI
 struct CameraPanelView: View {
     @ObservedObject var model: CameraViewModel
     @ObservedObject var player: StreamPlayer
+    @AppStorage(AppLanguage.defaultsKey) private var appLanguage = AppLanguage.system.rawValue
     let onSettings: () -> Void
     let onLastClip: () -> Void
     let onRefresh: () -> Void
@@ -18,6 +19,7 @@ struct CameraPanelView: View {
         }
         .frame(minWidth: 420, minHeight: 280)
         .background(Color.black)
+        .id(appLanguage)
     }
 
     private var topBar: some View {
@@ -42,9 +44,9 @@ struct CameraPanelView: View {
 
             Spacer(minLength: 8)
 
-            iconButton("arrow.clockwise", label: "Restart stream", action: onRefresh)
-            iconButton("gearshape.fill", label: "Settings", action: onSettings)
-            iconButton("xmark", label: "Hide", action: onClose)
+            iconButton("arrow.clockwise", label: L("Restart stream", "Перезапустить поток"), action: onRefresh)
+            iconButton("gearshape.fill", label: L("Settings", "Настройки"), action: onSettings)
+            iconButton("xmark", label: L("Hide", "Скрыть"), action: onClose)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
@@ -80,7 +82,7 @@ struct CameraPanelView: View {
             Spacer(minLength: 8)
 
             if model.haError != nil {
-                chip("HA offline", color: .orange)
+                chip(L("HA offline", "HA не в сети"), color: .orange)
             }
 
             if let shortMotionTime {
@@ -91,7 +93,7 @@ struct CameraPanelView: View {
             }
 
             Button(action: onLastClip) {
-                Label("Last Clip", systemImage: "clock.arrow.circlepath")
+                Label(L("Last Clip", "Последний клип"), systemImage: "clock.arrow.circlepath")
                     .font(.caption.weight(.medium))
             }
             .buttonStyle(.plain)
@@ -118,7 +120,7 @@ struct CameraPanelView: View {
             if case let .failed(message) = player.status {
                 Image(systemName: "video.slash")
                     .font(.system(size: 30, weight: .light))
-                Text("Stream Unavailable")
+                Text(L("Stream Unavailable", "Поток недоступен"))
                     .font(.headline)
                 Text(message)
                     .font(.caption)
@@ -126,7 +128,7 @@ struct CameraPanelView: View {
                     .foregroundStyle(.white.opacity(0.7))
                     .lineLimit(3)
                 if let url = model.settings.stream {
-                    Button("Retry") {
+                    Button(L("Retry", "Повторить")) {
                         player.play(url: url)
                     }
                     .buttonStyle(.bordered)
@@ -135,11 +137,11 @@ struct CameraPanelView: View {
             } else {
                 ProgressView()
                     .controlSize(.small)
-                Text("Connecting…")
+                Text(L("Connecting…", "Подключение…"))
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.75))
                 if player.isSlowToConnect {
-                    Text("No video frames after 15s. Verify that go2rtc (or your HLS server) is running and allowed Local Network access in macOS Privacy & Security.")
+                    Text(L("No video frames after 15s. Verify that go2rtc (or your HLS server) is running and allowed Local Network access in macOS Privacy & Security.", "Нет кадров более 15 с. Проверьте, что go2rtc (или HLS-сервер) запущен и ему разрешён доступ к локальной сети в настройках macOS."))
                         .font(.caption2)
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.white.opacity(0.78))
@@ -166,13 +168,13 @@ struct CameraPanelView: View {
     private var statusLabel: String {
         switch player.status {
         case .playing:
-            model.motionActive ? "Motion" : "Live"
+            model.motionActive ? L("Motion", "Движение") : L("Live", "Эфир")
         case .loading:
-            "Connecting…"
+            L("Connecting…", "Подключение…")
         case .failed:
-            "Offline"
+            L("Offline", "Нет связи")
         case .idle:
-            "Idle"
+            L("Idle", "Ожидание")
         }
     }
 

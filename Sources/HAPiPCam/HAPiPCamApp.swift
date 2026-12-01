@@ -161,7 +161,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.autoenablesItems = false
 
         let toggle = NSMenuItem(
-            title: panelController?.isVisible == true ? "Hide Window" : "Show Window",
+            title: panelController?.isVisible == true ? L("Hide Window", "Скрыть окно") : L("Show Window", "Показать окно"),
             action: #selector(togglePanelAction),
             keyEquivalent: ""
         )
@@ -169,7 +169,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(toggle)
 
         let mute = NSMenuItem(
-            title: player.isSilent ? "Unmute Audio" : "Mute Audio",
+            title: player.isSilent ? L("Unmute Audio", "Включить звук") : L("Mute Audio", "Выключить звук"),
             action: #selector(toggleMuteAction),
             keyEquivalent: ""
         )
@@ -177,7 +177,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(mute)
 
         let clip = NSMenuItem(
-            title: "Last Motion Clip",
+            title: L("Last Motion Clip", "Последний клип движения"),
             action: #selector(showLastClipAction),
             keyEquivalent: ""
         )
@@ -188,7 +188,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
 
         let settings = NSMenuItem(
-            title: "Settings…",
+            title: L("Settings…", "Настройки…"),
             action: #selector(showSettingsAction),
             keyEquivalent: ","
         )
@@ -197,7 +197,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if let candidate = updater.availableUpdate {
             let updateItem = NSMenuItem(
-                title: "Update to \(candidate.shortSHA)…",
+                title: L("Update to \(candidate.shortSHA)…", "Обновить до \(candidate.shortSHA)…"),
                 action: #selector(installUpdateAction),
                 keyEquivalent: ""
             )
@@ -205,7 +205,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(updateItem)
         } else {
             let checkItem = NSMenuItem(
-                title: "Check for Updates…",
+                title: L("Check for Updates…", "Проверить обновления…"),
                 action: #selector(checkUpdatesAction),
                 keyEquivalent: ""
             )
@@ -216,7 +216,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
 
         let quit = NSMenuItem(
-            title: "Quit HA PiP Cam",
+            title: L("Quit HA PiP Cam", "Выйти из HA PiP Cam"),
             action: #selector(quitAction),
             keyEquivalent: "q"
         )
